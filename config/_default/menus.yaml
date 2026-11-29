@@ -3,27 +3,19 @@
 #     desired widget in your `content/home/` folder.
 #   The weight parameter defines the order that the links will appear in.
 
-# The names here are the short forms shown in the top bar; each section's full
-# title is set in its file under content/home/.
+# The top bar has five entries. "Research" goes to the first research section
+# (Working Papers, followed by Journal Articles, Book Chapters and Discussions);
+# "Policy" goes to Policy Work & Other Writing.
 main:
-  - name: Working Papers
+  - name: Home
+    url: '#about'
+    weight: 10
+  - name: Research
     url: '#workingpapers'
     weight: 20
-  - name: Journal Articles
-    url: '#publications'
-    weight: 25
-  - name: Book Chapters
-    url: '#bookchapters'
-    weight: 30
   - name: Policy
     url: '#policy'
     weight: 40
-  - name: Discussions
-    url: '#discussions'
-    weight: 50
-  - name: Other
-    url: '#other'
-    weight: 60
   - name: Contact
     url: '#contact'
     weight: 90
