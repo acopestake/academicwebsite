@@ -17,6 +17,11 @@
   padding-top: 40px;
 }
 
+// Section titles (Biography, Working Papers, ...) one step smaller than the theme's.
+.home-section h1 {
+  font-size: 1.85rem;
+}
+
 // ---------------------------------------------------------------------------
 // Top of the page: one grid for the top bar and the sections below
 // ---------------------------------------------------------------------------
