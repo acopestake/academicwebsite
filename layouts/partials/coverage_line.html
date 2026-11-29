@@ -1,19 +1,22 @@
 {{/*
-  A "Coverage:" line: the first `show` items, and the rest revealed in place by "+ N more".
-  Called with (dict "items" <list of name/url pairs> "show" <number>). Prints nothing if the list is empty.
-  Uses the browser's own <details> element, so it needs no script.
+  A "Coverage:" line: the first `show` items, then "+ N more", which reveals the rest on the
+  same line when clicked. Called with (dict "items" <list of name/url pairs> "show" <number>).
+  Prints nothing if the list is empty. No script: a hidden checkbox holds the open/closed state.
 */}}
 {{ $items := .items | default slice }}
 {{ $show := .show | default 5 }}
 {{ if $items }}
   {{ $n := len $items }}
+  {{/* "+ 1 more" would take as much room as the item itself, so one extra item is simply shown. */}}
+  {{ if le $n (add $show 1) }}{{ $show = $n }}{{ end }}
+  {{ $id := printf "cov-%s" (substr (md5 (printf "%s%d" (index $items 0).url $n)) 0 10) }}
   <div class="coverage-line">
     <span class="coverage-label">Coverage:</span>
-    {{ range $i, $c := first $show $items }}{{ if $i }} · {{ end }}<a href="{{ $c.url | safeURL }}" target="_blank" rel="noopener">{{ $c.name }}</a>{{ end }}
-    {{- if gt $n $show }}
-    <details class="coverage-more"><summary>+ {{ sub $n $show }} more</summary>
-      {{ range $i, $c := after $show $items }}{{ if $i }} · {{ end }}<a href="{{ $c.url | safeURL }}" target="_blank" rel="noopener">{{ $c.name }}</a>{{ end }}
-    </details>
+    {{ if gt $n $show }}<input type="checkbox" class="coverage-toggle" id="{{ $id }}" hidden>{{ end }}
+    {{- range $i, $c := first $show $items }}{{ if $i }} · {{ end }}<a href="{{ $c.url | safeURL }}" target="_blank" rel="noopener">{{ $c.name }}</a>{{ end -}}
+    {{- if gt $n $show -}}
+    <span class="coverage-rest">{{ range after $show $items }} · <a href="{{ .url | safeURL }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}</span>
+    <label class="coverage-more" for="{{ $id }}"> · + {{ sub $n $show }} more</label>
     {{- end }}
   </div>
 {{ end }}

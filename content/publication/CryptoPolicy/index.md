@@ -47,10 +47,20 @@ featured: false
 links:
 - name: Link
   url: https://www.sciencedirect.com/science/article/pii/S0165176522004232
-- name: Data on Bans
-  url: https://copestake.info/uploads/bandates.csv
-- name: Data on Speeches
-  url: https://copestake.info/uploads/speechdates.csv
+
+# Data files, shown on a "Data:" line.
+data:
+- name: Bans
+  url: /uploads/BanDates.csv
+- name: Speeches
+  url: /uploads/SpeechDates.csv
+
+# Coverage, strongest first: media, the authors' own columns in outlets, and flagship or
+# official reports that draw on the paper. The first five show; the rest appear behind "+ N more".
+coverage:
+- name: "IMF-FSB Synthesis Paper for the G20"
+  url: "https://www.fsb.org/uploads/R070923-1.pdf"
+
 
 url_pdf: ''
 url_code: ''

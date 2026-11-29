@@ -1,18 +1,23 @@
 {{/*
-  One entry in the Journal Articles, Working Papers and Book Chapters lists on the home page.
+  One entry in the Working Papers, Journal Articles and Book Chapters lists on the home page.
 
-  Order: title, authors, then the journal (or the status of a working paper), then links.
-  The title is the main link:
+  Order: title, authors, then the journal (or the status of a working paper), then a
+  "Data:" line if there are data files, then a "Coverage:" line.
+
+  One link per paper, on the title:
     - a working paper opens its PDF (the file in its folder named after the folder, e.g. SCE/SCE.pdf);
     - published work opens the official page (the entry in `links` named "Link").
 
   Front matter this reads:
     title, authors
+    authors_text  optional text shown in place of the author list (for very long lists)
     status        working papers: e.g. "R&R at *Journal of Human Resources*" (the older `abstract` field is read if `status` is absent)
     publication   journal name, or for a book chapter the full book reference
     date          the year shown for journal articles
-    links         list of name/url pairs shown as buttons; the one named "Link" becomes the title link
-    coverage      optional list of name/url pairs shown on a "Coverage" line; `show` sets how many appear before "more" (default 5)
+    links         the entry named "Link" is the official page and becomes the title link
+    data          optional list of name/url pairs for data files, shown on a "Data:" line
+    coverage      optional list of name/url pairs for the "Coverage" line, strongest first
+    coverage_show optional: how many coverage links appear before "+ N more" (default 5)
 */}}
 {{ $item := . }}
 {{ $is_wp := eq $item.Type "workingpaper" }}
@@ -39,7 +44,7 @@
     </div>
 
     <div class="paper-authors">
-      {{- range $i, $a := ($item.GetTerms "authors") }}{{ if $i }}, {{ end }}{{ $a.LinkTitle }}{{ end -}}
+      {{- with $item.Params.authors_text }}{{ . }}{{ else }}{{ range $i, $a := ($item.GetTerms "authors") }}{{ if $i }}, {{ end }}{{ $a.LinkTitle }}{{ end }}{{ end -}}
     </div>
 
     {{ if $is_wp }}
@@ -50,17 +55,12 @@
       {{ with $item.Params.publication }}<div class="paper-venue"><em>{{ . | markdownify }}</em>, {{ $item.Date.Format "2006" }}</div>{{ end }}
     {{ end }}
 
-    <div class="btn-links">
-      {{ with $pdf }}<a class="btn btn-outline-primary btn-page-header btn-sm" href="{{ . }}" target="_blank" rel="noopener">PDF</a>{{ end }}
-      {{ with $item.Resources.GetMatch "cite.bib" }}<a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal" data-filename="{{ .RelPermalink }}">Cite</a>{{ end }}
-      {{ range $item.Params.links }}
-        {{ if ne .name "Link" }}
-          {{ $url := .url }}
-          {{ if not (urls.Parse $url).Scheme }}{{ $url = $url | relURL }}{{ end }}
-          <a class="btn btn-outline-primary btn-page-header btn-sm" href="{{ $url | safeURL }}" target="_blank" rel="noopener">{{ .name }}</a>
-        {{ end }}
-      {{ end }}
+{{ with $item.Params.data }}
+    <div class="coverage-line data-line">
+      <span class="coverage-label">Data:</span>
+      {{ range $i, $d := . }}{{ if $i }} · {{ end }}{{ $url := $d.url }}{{ if not (urls.Parse $url).Scheme }}{{ $url = $url | relURL }}{{ end }}<a href="{{ $url | safeURL }}" target="_blank" rel="noopener">{{ $d.name }}</a>{{ end }}
     </div>
+    {{ end }}
 
     {{ partial "coverage_line" (dict "items" $item.Params.coverage "show" ($item.Params.coverage_show | default 5)) }}
 

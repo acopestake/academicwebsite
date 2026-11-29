@@ -46,12 +46,15 @@ featured: false
 
 # Custom links (uncomment lines below)
 links:
-- name: IMF Working Paper
-  url: https://www.imf.org/en/Publications/WP/Issues/2025/06/27/Integrating-Fragmented-Networks-The-Value-of-Interoperability-in-Money-and-Payments-568008
-- name: Devdiscourse
-  url: https://www.devdiscourse.com/article/other/3494583-how-linking-payment-platforms-boosted-indias-digital-economy-and-credit-access
-- name: Knowledge@Wharton
-  url: https://knowledge.wharton.upenn.edu/article/how-interoperability-in-payment-systems-pays-off/
+
+# Coverage, strongest first: media, the authors' own columns in outlets, and flagship or
+# official reports that draw on the paper. The first five show; the rest appear behind "+ N more".
+coverage:
+- name: "Knowledge at Wharton"
+  url: "https://knowledge.wharton.upenn.edu/article/how-interoperability-in-payment-systems-pays-off/"
+- name: "Devdiscourse"
+  url: "https://www.devdiscourse.com/article/other/3494583-how-linking-payment-platforms-boosted-indias-digital-economy-and-credit-access"
+
   
 
 url_pdf: ''

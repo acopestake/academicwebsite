@@ -44,16 +44,23 @@ featured: false
 
 # Custom links (uncomment lines below)
 links:
-- name: IMF Working Paper
-  url: https://www.imf.org/en/Publications/WP/Issues/2023/08/04/The-Crypto-Cycle-and-US-Monetary-Policy-534834
-- name: Bloomberg
-  url: https://www.bloomberg.com/news/newsletters/2023-08-08/world-economy-latest-argentina-s-inflation-nightmare-to-shape-election
-- name: The Economist
-  url: https://www.economist.com/finance-and-economics/2024/12/12/bitcoin-is-up-by-138-this-year-it-is-a-nonsense-free-rally  
-- name: Econbrowser
-  url: https://econbrowser.com/archives/2023/08/guest-contribution-the-crypto-cycle-and-us-monetary-policy
-- name: The FinReg Blog
-  url: https://sites.duke.edu/thefinregblog/2023/10/23/the-crypto-cycle-and-us-monetary-policy/
+
+# Coverage, strongest first: media, the authors' own columns in outlets, and flagship or
+# official reports that draw on the paper. The first five show; the rest appear behind "+ N more".
+coverage:
+- name: "The Economist"
+  url: "https://www.economist.com/finance-and-economics/2024/12/12/bitcoin-is-up-by-138-this-year-it-is-a-nonsense-free-rally"
+- name: "Bloomberg"
+  url: "https://www.bloomberg.com/news/newsletters/2023-08-08/world-economy-latest-argentina-s-inflation-nightmare-to-shape-election"
+- name: "IMF-FSB Synthesis Paper for the G20"
+  url: "https://www.fsb.org/uploads/R070923-1.pdf"
+- name: "CentralBanking.com"
+  url: "https://www.centralbanking.com/fintech/crypto-assets/7959441/fed-rate-hikes-propel-crypto-cycle-imf-paper"
+- name: "Econbrowser"
+  url: "https://econbrowser.com/archives/2023/08/guest-contribution-the-crypto-cycle-and-us-monetary-policy"
+- name: "The FinReg Blog"
+  url: "https://sites.duke.edu/thefinregblog/2023/10/23/the-crypto-cycle-and-us-monetary-policy/"
+
   
 url_pdf: ''
 url_code: ''
