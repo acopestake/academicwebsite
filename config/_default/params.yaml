@@ -7,7 +7,7 @@
 
 theme: oxtheme
 day_night: true
-font: 'rose'
+font: 'rose_local'
 font_size: L
 
 # SEO

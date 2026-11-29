@@ -1,0 +1,10 @@
+# The theme's "Rose" font set, with the fonts served from this site
+# (static/fonts/ and assets/scss/custom.scss) instead of Google Fonts.
+name = "Rose (self-hosted)"
+
+google_fonts = ""
+
+heading_font = "Lora"
+body_font = "Roboto"
+nav_font = "Lora"
+mono_font = "Cutive Mono"
