@@ -35,25 +35,23 @@ $name-column: 253px;
 // Name, role and institution under the photograph, sized to fit its width.
 .portrait-title h2 {
   font-size: 1.15rem;
-  margin: 16px 0 6px 0;
+  line-height: 1.25;
+  margin: 14px 0 4px 0;
   white-space: nowrap;
 }
 
 .portrait-title h3 {
   font-size: 0.85rem;
-  margin: 0 0 4px 0;
+  line-height: 1.3;
+  margin: 0 0 2px 0;
 }
 
-// Contact and profile links, under the biography.
-.profile-links {
-  margin-top: 1.25rem;
+// Contact and profile links under the institution, a little smaller than the theme's.
+#profile .network-icon {
+  margin-top: 14px;
 }
 
-.profile-links ul.network-icon {
-  justify-content: flex-start;
-}
-
-.profile-links .big-icon {
+#profile .big-icon {
   font-size: 1.6rem;
 }
 
