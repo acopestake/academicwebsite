@@ -21,11 +21,40 @@
 // Top of the page: one grid for the top bar and the sections below
 // ---------------------------------------------------------------------------
 
-// Photograph: the same width as the name in the top bar, and rendered from an
-// image twice this size so it is sharp on high-resolution screens.
+// The width of the name in the top bar. The photograph and the lines under it
+// are centred in a column of this width, directly below that name.
+$name-column: 253px;
+
+// Photograph: as wide as the name in the top bar, and rendered from an image
+// twice this size so it is sharp on high-resolution screens.
 .avatar {
-  width: 252px;
-  height: 252px;
+  width: $name-column;
+  height: $name-column;
+}
+
+// Name, role and institution under the photograph, sized to fit its width.
+.portrait-title h2 {
+  font-size: 1.15rem;
+  margin: 16px 0 6px 0;
+  white-space: nowrap;
+}
+
+.portrait-title h3 {
+  font-size: 0.85rem;
+  margin: 0 0 4px 0;
+}
+
+// Contact and profile links, under the biography.
+.profile-links {
+  margin-top: 1.25rem;
+}
+
+.profile-links ul.network-icon {
+  justify-content: flex-start;
+}
+
+.profile-links .big-icon {
+  font-size: 1.6rem;
 }
 
 @include media-breakpoint-up(lg) {
@@ -36,20 +65,12 @@
     max-width: calc(33.3333% - 0.5px);
   }
 
-  // Left column: photograph, name and links start at the same left edge as the
-  // name in the top bar and the section titles.
+  // Left column: photograph, name, role and institution centred on one axis,
+  // directly below the name in the top bar.
   #profile {
-    text-align: left;
+    width: $name-column;
     padding: 10px 0 0 0;
-  }
-
-  #profile .avatar {
-    display: block;
-    margin: 0;
-  }
-
-  #profile ul.network-icon {
-    justify-content: flex-start;
+    text-align: center;
   }
 }
 
