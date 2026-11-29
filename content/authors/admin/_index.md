@@ -1,7 +1,7 @@
 ---
 title: Alexander Copestake
 role: Economist
-bio: My research focuses on the relationships between technology, finance, trade and development.
+bio: My research focuses on the macroeconomic and financial implications of new technologies.
 social:
   - icon: envelope
     icon_pack: fas
@@ -27,6 +27,6 @@ superuser: true
 highlight_name: false
 ---
 
-I am an economist in the Research Department at the International Monetary Fund. My research focuses on the relationships between technology, finance, trade and development. Previously, I worked at the World Bank and the Oxford Martin School. I hold undergraduate, master’s, and PhD degrees from the University of Oxford.
+I am an economist in the Strategy, Policy, and Review Department at the International Monetary Fund. My research focuses on the macroeconomic and financial implications of new technologies. Previously, I worked at the World Bank and the Oxford Martin School. I hold undergraduate, master’s, and PhD degrees from the University of Oxford.
 
 *Disclaimer: All views expressed on this site are my own and do not necessarily reflect the position of the IMF.*
