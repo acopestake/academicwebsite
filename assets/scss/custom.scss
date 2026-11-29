@@ -17,6 +17,11 @@
   padding-top: 40px;
 }
 
+// Section titles (Biography, Working Papers, ...) one step smaller than the theme's.
+.home-section h1 {
+  font-size: 1.85rem;
+}
+
 // ---------------------------------------------------------------------------
 // Top of the page: one grid for the top bar and the sections below
 // ---------------------------------------------------------------------------
@@ -78,4 +83,62 @@ $name-column: 253px;
   #navbar-main > .container-xl {
     max-width: map-get($container-max-widths, lg);
   }
+}
+
+// ---------------------------------------------------------------------------
+// Entries in the Journal Articles, Working Papers and Book Chapters lists
+// (layouts/partials/paper_entry.html)
+// ---------------------------------------------------------------------------
+
+.paper-entry {
+  margin-bottom: 1.7rem;
+}
+
+.paper-entry .paper-authors {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, 0.8);
+  margin-top: 0.3rem;
+}
+
+.paper-entry .paper-venue {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.paper-entry .btn-links {
+  margin-top: 0.55rem;
+}
+
+.paper-entry .paper-thumb img {
+  width: 150px;
+  height: auto;
+}
+
+// "Coverage:" line with the extra items revealed in place by "+ N more".
+.coverage-line {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-top: 0.35rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.coverage-line details,
+.coverage-line summary {
+  display: inline;
+}
+
+.coverage-line summary {
+  cursor: pointer;
+  color: $sta-primary;
+  list-style: none;
+}
+
+.coverage-line summary::-webkit-details-marker {
+  display: none;
+}
+
+.coverage-line details[open] summary {
+  display: none;
 }

@@ -1,0 +1,76 @@
+{{/*
+  One entry in the Journal Articles, Working Papers and Book Chapters lists on the home page.
+
+  Order: title, authors, then the journal (or the status of a working paper), then links.
+  The title is the main link:
+    - a working paper opens its PDF (the file in its folder named after the folder, e.g. SCE/SCE.pdf);
+    - published work opens the official page (the entry in `links` named "Link").
+
+  Front matter this reads:
+    title, authors
+    status        working papers: e.g. "R&R at *Journal of Human Resources*" (the older `abstract` field is read if `status` is absent)
+    publication   journal name, or for a book chapter the full book reference
+    date          the year shown for journal articles
+    links         list of name/url pairs shown as buttons; the one named "Link" becomes the title link
+    coverage      optional list of name/url pairs shown on a "Coverage" line; `show` sets how many appear before "more" (default 5)
+*/}}
+{{ $item := . }}
+{{ $is_wp := eq $item.Type "workingpaper" }}
+{{ $is_chapter := in ($item.Params.publication_types | default slice) "6" }}
+
+{{ $pdf := "" }}
+{{ with $item.Resources.GetMatch (printf "%s.pdf" $item.File.ContentBaseName) }}
+  {{ $pdf = .RelPermalink }}
+{{ else }}
+  {{ with $item.Params.url_pdf }}{{ $pdf = . | relURL }}{{ end }}
+{{ end }}
+
+{{ $official := "" }}
+{{ range $item.Params.links }}{{ if eq .name "Link" }}{{ $official = .url }}{{ end }}{{ end }}
+
+{{ $title_link := $official | default $pdf }}
+{{ if and $is_wp $pdf }}{{ $title_link = $pdf }}{{ end }}
+
+<div class="media stream-item paper-entry">
+  <div class="media-body">
+
+    <div class="section-subheading article-title mb-0 mt-0">
+      {{ if $title_link }}<a href="{{ $title_link }}" target="_blank" rel="noopener">{{ $item.Title }}</a>{{ else }}{{ $item.Title }}{{ end }}
+    </div>
+
+    <div class="paper-authors">
+      {{- range $i, $a := ($item.GetTerms "authors") }}{{ if $i }}, {{ end }}{{ $a.LinkTitle }}{{ end -}}
+    </div>
+
+    {{ if $is_wp }}
+      {{ with ($item.Params.status | default $item.Params.abstract) }}<div class="paper-venue">{{ . | markdownify }}</div>{{ end }}
+    {{ else if $is_chapter }}
+      {{ with $item.Params.publication }}<div class="paper-venue">In {{ . | markdownify }}</div>{{ end }}
+    {{ else }}
+      {{ with $item.Params.publication }}<div class="paper-venue"><em>{{ . | markdownify }}</em>, {{ $item.Date.Format "2006" }}</div>{{ end }}
+    {{ end }}
+
+    <div class="btn-links">
+      {{ with $pdf }}<a class="btn btn-outline-primary btn-page-header btn-sm" href="{{ . }}" target="_blank" rel="noopener">PDF</a>{{ end }}
+      {{ with $item.Resources.GetMatch "cite.bib" }}<a href="#" class="btn btn-outline-primary btn-page-header btn-sm js-cite-modal" data-filename="{{ .RelPermalink }}">Cite</a>{{ end }}
+      {{ range $item.Params.links }}
+        {{ if ne .name "Link" }}
+          {{ $url := .url }}
+          {{ if not (urls.Parse $url).Scheme }}{{ $url = $url | relURL }}{{ end }}
+          <a class="btn btn-outline-primary btn-page-header btn-sm" href="{{ $url | safeURL }}" target="_blank" rel="noopener">{{ .name }}</a>
+        {{ end }}
+      {{ end }}
+    </div>
+
+    {{ partial "coverage_line" (dict "items" $item.Params.coverage "show" ($item.Params.coverage_show | default 5)) }}
+
+  </div>
+  {{ if $is_wp }}
+    {{ with ($item.Resources.ByType "image").GetMatch "*featured*" }}
+      {{ $image := .Resize "300x" }}
+      <div class="ml-3 paper-thumb">
+        {{ if $title_link }}<a href="{{ $title_link }}" target="_blank" rel="noopener">{{ end }}<img src="{{ $image.RelPermalink }}" width="150" alt="" loading="lazy">{{ if $title_link }}</a>{{ end }}
+      </div>
+    {{ end }}
+  {{ end }}
+</div>

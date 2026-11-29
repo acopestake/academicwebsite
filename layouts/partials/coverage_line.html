@@ -1,0 +1,19 @@
+{{/*
+  A "Coverage:" line: the first `show` items, and the rest revealed in place by "+ N more".
+  Called with (dict "items" <list of name/url pairs> "show" <number>). Prints nothing if the list is empty.
+  Uses the browser's own <details> element, so it needs no script.
+*/}}
+{{ $items := .items | default slice }}
+{{ $show := .show | default 5 }}
+{{ if $items }}
+  {{ $n := len $items }}
+  <div class="coverage-line">
+    <span class="coverage-label">Coverage:</span>
+    {{ range $i, $c := first $show $items }}{{ if $i }} · {{ end }}<a href="{{ $c.url | safeURL }}" target="_blank" rel="noopener">{{ $c.name }}</a>{{ end }}
+    {{- if gt $n $show }}
+    <details class="coverage-more"><summary>+ {{ sub $n $show }} more</summary>
+      {{ range $i, $c := after $show $items }}{{ if $i }} · {{ end }}<a href="{{ $c.url | safeURL }}" target="_blank" rel="noopener">{{ $c.name }}</a>{{ end }}
+    </details>
+    {{- end }}
+  </div>
+{{ end }}
