@@ -9,13 +9,13 @@ main:
   - name: Home
     url: '#about'
     weight: 10
-  - name: Articles
-    url: '#publications'
-    weight: 20
   - name: Working Papers
     url: '#workingpapers'
+    weight: 20
+  - name: Journal Articles
+    url: '#publications'
     weight: 25
-  - name: Chapters
+  - name: Book Chapters
     url: '#bookchapters'
     weight: 30
   - name: Policy
