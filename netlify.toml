@@ -19,3 +19,14 @@
   package = "netlify-plugin-hugo-cache-resources"
   [plugins.inputs]
     debug = true
+
+# The unused web editor at /admin was removed in November 2026.
+[[redirects]]
+  from = "/admin"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/"
+  status = 301
