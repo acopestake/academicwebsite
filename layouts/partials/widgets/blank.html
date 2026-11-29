@@ -1,0 +1,11 @@
+{{/*
+  Site override of the theme's "blank" section.
+  A section file in content/home/ with `widget: blank` shows its `items` list
+  (see layouts/partials/item_list.html) followed by any text written in the file.
+*/}}
+{{ $st := .page }}
+{{ $columns := $st.Params.design.columns | default "2" }}
+<div class="col-12 {{ if ne $columns "1" }}col-lg-8{{ end }}">
+  {{ with $st.Params.items }}{{ partial "item_list" (dict "items" .) }}{{ end }}
+  {{ $st.Content }}
+</div>

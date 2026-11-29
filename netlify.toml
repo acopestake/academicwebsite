@@ -30,3 +30,141 @@
   from = "/admin/*"
   to = "/"
   status = 301
+
+# Paper pages were removed in November 2026. Their old addresses open the paper itself.
+[[redirects]]
+  from = "/workingpaper/akai"
+  to = "/workingpaper/akai/AKAI.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/workingpaper/chinasp"
+  to = "/workingpaper/chinasp/ChinaSp.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/workingpaper/cryptofinance"
+  to = "/workingpaper/cryptofinance/CryptoFinance.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/workingpaper/ifn"
+  to = "/workingpaper/ifn/IFN.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/workingpaper/sce"
+  to = "/workingpaper/sce/SCE.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/workingpaper/tok"
+  to = "/workingpaper/tok/TOK.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/publication/cryptopolicy"
+  to = "/publication/cryptopolicy/CryptoPolicy.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/publication/digires"
+  to = "/publication/digires/DigiRes.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/publication/mfdm"
+  to = "/publication/mfdm/MFDM.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/publication/pasi"
+  to = "/publication/pasi/PASI.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/publication/vat"
+  to = "/publication/vat/VAT.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/publication/wbro"
+  to = "/publication/wbro/WBRo.pdf"
+  status = 301
+
+# Other pages the theme generated, now removed.
+[[redirects]]
+  from = "/workingpaper"
+  to = "/#workingpapers"
+  status = 301
+
+[[redirects]]
+  from = "/workingpaper/page/*"
+  to = "/#workingpapers"
+  status = 301
+
+[[redirects]]
+  from = "/publication"
+  to = "/#publications"
+  status = 301
+
+[[redirects]]
+  from = "/publication-type/*"
+  to = "/#publications"
+  status = 301
+
+[[redirects]]
+  from = "/publication_types/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/publication_types"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tags"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/categories/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/categories"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/slides/example/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/slides/example"
+  to = "/"
+  status = 301
+
+# Section feeds the theme generated; the site-wide feed remains at /index.xml.
+[[redirects]]
+  from = "/workingpaper/index.xml"
+  to = "/index.xml"
+  status = 301
+
+[[redirects]]
+  from = "/publication/index.xml"
+  to = "/index.xml"
+  status = 301
+
+[[redirects]]
+  from = "/slides/index.xml"
+  to = "/index.xml"
+  status = 301

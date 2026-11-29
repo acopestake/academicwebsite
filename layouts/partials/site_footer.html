@@ -1,0 +1,10 @@
+{{/*
+  Site override of the theme's footer: the "Published with Wowchemy" line is removed,
+  so the page ends with the Contact section. The theme's licence is in LICENSE.md.
+*/}}
+<footer class="site-footer">
+  {{ with site.Copyright }}
+  <p class="powered-by">{{ replace . "{year}" now.Year | markdownify }}</p>
+  {{ end }}
+  {{ partial "site_footer_license" . }}
+</footer>

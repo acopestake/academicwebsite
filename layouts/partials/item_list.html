@@ -1,0 +1,21 @@
+{{/*
+  The list used by the Discussions and Policy Work & Other Writing sections.
+  Each item in the section file's `items` list has:
+    title     the text of the link
+    url       where the title links to (a full address, or a path on this site such as /uploads/x.pdf)
+    detail    the grey line under the title: outlet, place and date, as plain text
+    coverage  optional list of name/url pairs shown on a "Coverage" line
+    coverage_show  optional: how many coverage links appear before "+ N more" (default 5)
+*/}}
+{{ range .items }}
+  {{ $url := .url }}
+  {{ $external := false }}
+  {{ if $url }}{{ if (urls.Parse $url).Scheme }}{{ $external = true }}{{ else }}{{ $url = $url | relURL }}{{ end }}{{ end }}
+  <div class="item-entry">
+    <div class="item-title">
+      {{ if $url }}<a href="{{ $url | safeURL }}" target="_blank" rel="noopener">{{ .title | markdownify }}</a>{{ else }}{{ .title | markdownify }}{{ end }}
+    </div>
+    {{ with .detail }}<div class="item-detail">{{ . | markdownify }}</div>{{ end }}
+    {{ partial "coverage_line" (dict "items" .coverage "show" (.coverage_show | default 5)) }}
+  </div>
+{{ end }}
