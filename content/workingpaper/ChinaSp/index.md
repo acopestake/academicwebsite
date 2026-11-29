@@ -46,16 +46,17 @@ featured: false
 
 # Custom links (uncomment lines below)
 links:
-- name: Supply and Demand Shocks Data
-  url: https://copestake.info/uploads/ChinaSupplyDemandShocks.xlsx
+
+# Data files, shown on a "Data:" line.
+data:
+- name: Supply and demand shocks
+  url: /uploads/ChinaSupplyDemandShocks.xlsx
 
 # Coverage, strongest first: media, the authors' own columns in outlets, and flagship or
 # official reports that draw on the paper. The first five show; the rest appear behind "+ N more".
 coverage:
 - name: "IMF World Economic Outlook (April 2024)"
   url: "https://www.imf.org/-/media/files/publications/weo/2024/april/english/ch4.pdf"
-- name: "VoxEU"
-  url: "https://cepr.org/voxeu/columns/china-spillovers"
 
     
 url_pdf: ''

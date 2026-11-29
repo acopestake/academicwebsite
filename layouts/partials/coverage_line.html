@@ -7,6 +7,8 @@
 {{ $show := .show | default 5 }}
 {{ if $items }}
   {{ $n := len $items }}
+  {{/* "+ 1 more" would take as much room as the item itself, so one extra item is simply shown. */}}
+  {{ if le $n (add $show 1) }}{{ $show = $n }}{{ end }}
   {{ $id := printf "cov-%s" (substr (md5 (printf "%s%d" (index $items 0).url $n)) 0 10) }}
   <div class="coverage-line">
     <span class="coverage-label">Coverage:</span>

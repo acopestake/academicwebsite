@@ -1,17 +1,25 @@
 ---
 title: "Digital Payments to Boost Productivity and Advance Inclusive Growth"
 
-# The full author list is long; `authors_text` is shown in its place.
 authors:
 - admin
-authors_text: "Alexander Copestake, with several coauthors"
+- "Paula Arias"
+- "Corinne Deléchat"
+- "Divya Kirti"
+- "Anne Oeking"
+- "Maria Soledad Martinez Peria"
+- "Dinar Prihardini"
+- "Nur Adhi Purwanto"
+- "Ursula Wiriadinata"
+- "Martha Woldemichael"
+- "Ying Xu"
 
 date: "2026-09-30T00:00:00Z"
 
 # 6 = book chapter
 publication_types: ["6"]
 
-publication: '"Shaping the Future of Asia: Opportunities and Challenges" (Chapter 9), Washington, DC: International Monetary Fund, 2026'
+publication: '"Shaping the Future of Asia: Opportunities and Challenges" (eds. Rahul Anand, Thomas Helbling and Krishna Srinivasan), Chapter 9, Washington, DC: International Monetary Fund, 2026'
 
 links:
 - name: Link

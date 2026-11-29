@@ -29,6 +29,7 @@ items:
   - title: "Growing Retail Digital Payments: The Value of Interoperability"
     url: "https://www.imf.org/-/media/Files/Publications/FTN063/2025/English/FTNEA2025004.ashx"
     detail: "IMF Fintech Note, June 2025"
+    coverage_show: 6
     coverage:
       - name: "Speech by Finance Minister Sitharaman"
         url: "https://x.com/nsitharamanoffc/status/1971174831732240405"
@@ -40,6 +41,8 @@ items:
         url: "https://www.thehindu.com/business/Economy/cheap-data-banking-access-digital-id-helped-upi-transform-indias-payments-landscape-imf/article69735943.ece"
       - name: "India Today"
         url: "https://www.indiatoday.in/business/story/international-monetary-fund-praises-upi-says-it-makes-india-global-leader-in-fast-payment-2754002-2025-07-10"
+      - name: "IMF Thailand Article IV Selected Issues (2026)"
+        url: "https://www.imf.org/en/publications/selected-issues-papers/issues/2026/02/20/aseans-digital-payment-revolution-a-new-frontier-for-regional-integration-thailand-574175"
       - name: "Doordarshan (TV)"
         url: "https://www.youtube.com/watch?v=rM14XwBU0fw"
       - name: "Mint"

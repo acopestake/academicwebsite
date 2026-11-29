@@ -1,8 +1,8 @@
 {{/*
   One entry in the Working Papers, Journal Articles and Book Chapters lists on the home page.
 
-  Order: title, authors, then the journal (or the status of a working paper), then any
-  data buttons, then a "Coverage" line.
+  Order: title, authors, then the journal (or the status of a working paper), then a
+  "Data:" line if there are data files, then a "Coverage:" line.
 
   One link per paper, on the title:
     - a working paper opens its PDF (the file in its folder named after the folder, e.g. SCE/SCE.pdf);
@@ -14,8 +14,8 @@
     status        working papers: e.g. "R&R at *Journal of Human Resources*" (the older `abstract` field is read if `status` is absent)
     publication   journal name, or for a book chapter the full book reference
     date          the year shown for journal articles
-    links         name/url pairs. "Link" is the official page and becomes the title link.
-                  Any other entry is shown as a button: use this only for data.
+    links         the entry named "Link" is the official page and becomes the title link
+    data          optional list of name/url pairs for data files, shown on a "Data:" line
     coverage      optional list of name/url pairs for the "Coverage" line, strongest first
     coverage_show optional: how many coverage links appear before "+ N more" (default 5)
 */}}
@@ -55,15 +55,10 @@
       {{ with $item.Params.publication }}<div class="paper-venue"><em>{{ . | markdownify }}</em>, {{ $item.Date.Format "2006" }}</div>{{ end }}
     {{ end }}
 
-{{ $buttons := slice }}
-    {{ range $item.Params.links }}{{ if ne .name "Link" }}{{ $buttons = $buttons | append . }}{{ end }}{{ end }}
-    {{ with $buttons }}
-    <div class="btn-links">
-      {{ range . }}
-        {{ $url := .url }}
-        {{ if not (urls.Parse $url).Scheme }}{{ $url = $url | relURL }}{{ end }}
-        <a class="btn btn-outline-primary btn-page-header btn-sm" href="{{ $url | safeURL }}" target="_blank" rel="noopener">{{ .name }}</a>
-      {{ end }}
+{{ with $item.Params.data }}
+    <div class="coverage-line data-line">
+      <span class="coverage-label">Data:</span>
+      {{ range $i, $d := . }}{{ if $i }} · {{ end }}{{ $url := $d.url }}{{ if not (urls.Parse $url).Scheme }}{{ $url = $url | relURL }}{{ end }}<a href="{{ $url | safeURL }}" target="_blank" rel="noopener">{{ $d.name }}</a>{{ end }}
     </div>
     {{ end }}
 
