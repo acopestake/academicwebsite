@@ -162,3 +162,46 @@ $name-column: 253px;
   line-height: 1.45;
   color: rgba(0, 0, 0, 0.7);
 }
+
+// ---------------------------------------------------------------------------
+// "Research" in the top bar (layouts/partials/navbar.html)
+// ---------------------------------------------------------------------------
+
+// The five entries are set a little larger than the theme's default.
+@include media-breakpoint-up(lg) {
+  #navbar-main .main-menu-item .nav-item > .nav-link {
+    font-size: 0.9rem;
+  }
+
+  #navbar-main .nav-hover-menu .dropdown-item {
+    font-size: 0.82rem;
+  }
+}
+
+// The list of research sections appears while the pointer is over "Research"
+// (or while it has keyboard focus). Clicking "Research" itself goes to Working Papers.
+@include media-breakpoint-up(lg) {
+  #navbar-main .nav-hover-menu > .dropdown-menu {
+    margin-top: 0; // no gap, so the list stays open as the pointer moves down into it
+  }
+
+  #navbar-main .nav-hover-menu:hover > .dropdown-menu,
+  #navbar-main .nav-hover-menu:focus-within > .dropdown-menu {
+    display: block;
+  }
+}
+
+// In the collapsed menu on phones there is no pointer, so the sections are
+// always listed, indented under "Research".
+@include media-breakpoint-down(md) {
+  #navbar-main .nav-hover-menu > .dropdown-menu {
+    display: block;
+    position: static;
+    float: none;
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    background: transparent !important;
+  }
+}

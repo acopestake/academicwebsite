@@ -52,7 +52,7 @@ items:
     detail: "IMF, April 2022"
   - title: "Crypto for Dummies"
     url: "/uploads/otherwriting/crypto_for_dummies.pdf"
-    detail: "Brown Bag Lunch, December 2021"
+    detail: "Brown bag seminar, December 2021"
   - title: "Strange New World: Globalization, AI and Development"
     url: "/uploads/otherwriting/strange_new_world.pdf"
     detail: "Oxford Global Exchanges, August 2021"
