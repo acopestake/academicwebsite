@@ -53,7 +53,7 @@ address_format: en-gb
 
 # Site features
 
-highlight: true
+highlight: false
 highlight_languages:
   - r
 math: false
@@ -129,9 +129,6 @@ marketing:
   google_site_verification: ''
   baidu_site_verification: ''
   baidu_tongji: ''
-cms:
-  branch: master
-  local_backend: false
 icon:
   pack:
     ai: true
