@@ -3,16 +3,32 @@
 #     desired widget in your `content/home/` folder.
 #   The weight parameter defines the order that the links will appear in.
 
-# The top bar has five entries. "Research" goes to the first research section
-# (Working Papers, followed by Journal Articles, Book Chapters and Discussions);
-# "Policy" goes to Policy Work & Other Writing.
+# The top bar has five entries. "Research" opens a short list of the research
+# sections (the entries below with `parent: research`); "Policy" goes to
+# Policy Work & Other Writing.
 main:
   - name: Home
     url: '#about'
     weight: 10
   - name: Research
-    url: '#workingpapers'
+    identifier: research
     weight: 20
+  - name: Working Papers
+    parent: research
+    url: '#workingpapers'
+    weight: 1
+  - name: Journal Articles
+    parent: research
+    url: '#publications'
+    weight: 2
+  - name: Book Chapters
+    parent: research
+    url: '#bookchapters'
+    weight: 3
+  - name: Discussions
+    parent: research
+    url: '#discussions'
+    weight: 4
   - name: Policy
     url: '#policy'
     weight: 40

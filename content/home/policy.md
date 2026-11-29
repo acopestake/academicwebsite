@@ -16,7 +16,7 @@ design:
 items:
   - title: "Research Projects with AI Agents"
     url: "/uploads/otherwriting/research_projects_with_ai_agents.pdf"
-    detail: "Presentation slides, November 2026"
+    detail: "Brown bag seminar, November 2026"
   - title: "Payment Frictions, Capital Flows, and Exchange Rates"
     url: "https://www.suerf.org/publications/suerf-policy-notes-and-briefs/payment-frictions-capital-flows-and-exchange-rates/"
     detail: "SUERF Policy Briefs, November 2025"
