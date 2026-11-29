@@ -52,10 +52,12 @@ links:
 - name: Data on Speeches
   url: https://copestake.info/uploads/speechdates.csv
 
-# Media and policy coverage, strongest first. The first five show; the rest appear behind "+ N more".
+# Coverage, strongest first: media, the authors' own columns in outlets, and flagship or
+# official reports that draw on the paper. The first five show; the rest appear behind "+ N more".
 coverage:
 - name: "IMF-FSB Synthesis Paper for the G20"
   url: "https://www.fsb.org/uploads/R070923-1.pdf"
+
 
 url_pdf: ''
 url_code: ''

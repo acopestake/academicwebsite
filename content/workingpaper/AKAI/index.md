@@ -46,16 +46,9 @@ featured: false
 
 # Custom links (uncomment lines below)
 links:
-- name: SSRN
-  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3957858
-- name: STEG Working Paper
-  url: https://steg.cepr.org/publications/ai-and-services-led-growth-evidence-indian-job-adverts
-- name: Ideas for India
-  url: https://www.ideasforindia.in/topics/productivity-innovation/ai-and-services-led-growth-evidence-from-indian-job-adverts.html
-- name: Ideas for India (Hindi)
-  url: https://www.ideasforindia.in/topics/productivity-innovation/ai-and-services-led-growth-evidence-from-indian-job-adverts-hindi.html
 
-# Media and policy coverage, strongest first. The first five show; the rest appear behind "+ N more".
+# Coverage, strongest first: media, the authors' own columns in outlets, and flagship or
+# official reports that draw on the paper. The first five show; the rest appear behind "+ N more".
 coverage:
 - name: "The Economist"
   url: "https://www.economist.com/business/2024/05/09/will-chatbots-eat-indias-it-industry"
@@ -63,8 +56,13 @@ coverage:
   url: "https://www.indiabudget.gov.in/budget2025-26/economicsurvey/doc/eschapter/echap13.pdf"
 - name: "IMF India Article IV (2024)"
   url: "https://www.imf.org/-/media/files/publications/cr/2025/english/1indea2025001-print-pdf.pdf"
+- name: "Ideas for India"
+  url: "https://www.ideasforindia.in/topics/productivity-innovation/ai-and-services-led-growth-evidence-from-indian-job-adverts.html"
+- name: "Ideas for India (Hindi)"
+  url: "https://www.ideasforindia.in/topics/productivity-innovation/ai-and-services-led-growth-evidence-from-indian-job-adverts-hindi.html"
 - name: "CSAE Research Podcast"
   url: "https://csae.site.ox.ac.uk/ai-and-services-led-growth-evidence-from-indian-job-adverts-podcast"
+
 
 url_pdf: ''
 url_code: ''

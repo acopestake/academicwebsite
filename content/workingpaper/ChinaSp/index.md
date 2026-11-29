@@ -46,19 +46,17 @@ featured: false
 
 # Custom links (uncomment lines below)
 links:
-- name: CEPR Working Paper
-  url: https://cepr.org/publications/dp21111
-- name: IMF Working Paper
-  url: https://www.imf.org/en/Publications/WP/Issues/2023/09/28/China-Spillovers-Aggregate-and-Firm-Level-Evidence-539668
-- name: VoxEU
-  url: https://cepr.org/voxeu/columns/china-spillovers
 - name: Supply and Demand Shocks Data
   url: https://copestake.info/uploads/ChinaSupplyDemandShocks.xlsx
 
-# Media and policy coverage, strongest first. The first five show; the rest appear behind "+ N more".
+# Coverage, strongest first: media, the authors' own columns in outlets, and flagship or
+# official reports that draw on the paper. The first five show; the rest appear behind "+ N more".
 coverage:
 - name: "IMF World Economic Outlook (April 2024)"
   url: "https://www.imf.org/-/media/files/publications/weo/2024/april/english/ch4.pdf"
+- name: "VoxEU"
+  url: "https://cepr.org/voxeu/columns/china-spillovers"
+
     
 url_pdf: ''
 url_code: ''
@@ -76,7 +74,5 @@ image:
   focal_point: ""
   preview_only: false
 ---
-
-
 
 

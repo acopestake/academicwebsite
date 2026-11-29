@@ -125,22 +125,23 @@ $name-column: 253px;
   color: rgba(0, 0, 0, 0.7);
 }
 
-.coverage-line details,
-.coverage-line summary {
-  display: inline;
-}
-
-.coverage-line summary {
-  cursor: pointer;
-  color: $sta-primary;
-  list-style: none;
-}
-
-.coverage-line summary::-webkit-details-marker {
+// The extra items are hidden until "+ N more" is clicked; they then continue on the same line.
+.coverage-line .coverage-rest {
   display: none;
 }
 
-.coverage-line details[open] summary {
+.coverage-line .coverage-more {
+  display: inline;
+  margin: 0;
+  cursor: pointer;
+  color: $sta-primary;
+}
+
+.coverage-line .coverage-toggle:checked ~ .coverage-rest {
+  display: inline;
+}
+
+.coverage-line .coverage-toggle:checked ~ .coverage-more {
   display: none;
 }
 

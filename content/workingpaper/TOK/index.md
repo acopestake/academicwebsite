@@ -44,15 +44,15 @@ featured: false
 
 # Custom links (uncomment lines below)
 links:
-- name: IMF Working Paper
-  url: https://www.imf.org/en/Publications/WP/Issues/2025/09/19/Optimal-Policy-for-Financial-Market-Tokenization-570540
 
-# Media and policy coverage, strongest first. The first five show; the rest appear behind "+ N more".
+# Coverage, strongest first: media, the authors' own columns in outlets, and flagship or
+# official reports that draw on the paper. The first five show; the rest appear behind "+ N more".
 coverage:
 - name: "IMF Global Financial Stability Report (October 2026)"
   url: "https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/ch3.pdf"
-- name: "Central Banking"
+- name: "CentralBanking.com"
   url: "https://www.centralbanking.com/fintech/7973742/imf-study-outlines-%E2%80%98optimal-policy%E2%80%99-for-tokenisation"
+
 
 url_pdf: ''
 url_code: ''
