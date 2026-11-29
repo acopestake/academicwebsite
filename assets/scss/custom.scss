@@ -60,13 +60,16 @@ $name-column: 253px;
   font-size: 1.6rem;
 }
 
-@include media-breakpoint-up(lg) {
+@include media-breakpoint-up(xl) {
   // Top bar: the name occupies the left column and the menu starts where the
   // right column of the page starts.
   #navbar-main > .container-xl > .d-lg-inline-flex {
-    flex: 0 0 calc(33.3333% - 0.5px);
-    max-width: calc(33.3333% - 0.5px);
+    flex: 0 0 calc(33.3333% + 1.2px);
+    max-width: calc(33.3333% + 1.2px);
   }
+}
+
+@include media-breakpoint-up(lg) {
 
   // Left column: photograph, name, role and institution centred on one axis,
   // directly below the name in the top bar.
@@ -141,4 +144,45 @@ $name-column: 253px;
 
 .coverage-line details[open] summary {
   display: none;
+}
+
+// ---------------------------------------------------------------------------
+// Top bar menu: nine entries on one line
+// ---------------------------------------------------------------------------
+
+// The name at the left of the bar links to the top of the page, so there is no "Home" entry.
+@include media-breakpoint-up(xl) {
+  #navbar-main .main-menu-item .nav-item .nav-link {
+    font-size: 0.74rem;
+    padding-left: 0.42rem;
+    padding-right: 0.42rem;
+  }
+}
+
+// On windows between 992px and 1200px wide the entries are set a little smaller so they stay on one line.
+@include media-breakpoint-only(lg) {
+  #navbar-main .main-menu-item .nav-item .nav-link {
+    font-size: 0.66rem;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Items in the Policy Work, Discussions and Other Writing lists
+// (layouts/partials/item_list.html)
+// ---------------------------------------------------------------------------
+
+.item-entry {
+  margin-bottom: 0.85rem;
+}
+
+.item-entry .item-title {
+  line-height: 1.4;
+}
+
+.item-entry .item-detail {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, 0.7);
 }

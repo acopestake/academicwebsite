@@ -6,9 +6,6 @@
 # The names here are the short forms shown in the top bar; each section's full
 # title is set in its file under content/home/.
 main:
-  - name: Home
-    url: '#about'
-    weight: 10
   - name: Working Papers
     url: '#workingpapers'
     weight: 20
@@ -21,6 +18,12 @@ main:
   - name: Policy
     url: '#policy'
     weight: 40
+  - name: Discussions
+    url: '#discussions'
+    weight: 50
+  - name: Other
+    url: '#other'
+    weight: 60
   - name: Contact
     url: '#contact'
     weight: 90
